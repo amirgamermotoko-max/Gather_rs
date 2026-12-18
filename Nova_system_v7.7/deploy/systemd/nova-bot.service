@@ -1,0 +1,21 @@
+[Unit]
+Description=Nova Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nova
+Group=nova
+WorkingDirectory=/opt/nova/Nova_System
+ExecStart=/opt/nova/Nova_System/.venv/bin/python -m nova.bot.main
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,1 @@
+"""Nova currency ecosystem."""

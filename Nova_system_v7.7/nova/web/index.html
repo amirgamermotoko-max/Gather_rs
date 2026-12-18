@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1126" />
+  <meta name="description" content="Nova — the player-powered currency and card trading universe." />
+  <title>Nova · Player Currency</title>
+  <link rel="icon" type="image/jpeg" href="/static/nova-emblem.jpg" />
+  <link rel="apple-touch-icon" href="/static/nova-emblem.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/nova.css?v=20261218-7.7.0" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body data-theme="dark" data-palette="violet">
+  <canvas id="novaSpaceCanvas" class="space-canvas" aria-hidden="true"></canvas>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <div id="boot" class="boot-screen">
+    <div class="boot-nebula"></div>
+    <div class="boot-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="boot-crest">
+      <div class="boot-ring ring-outer"></div>
+      <div class="boot-ring ring-mid"></div>
+      <div class="boot-orbit">
+        <div class="boot-core"><img src="/static/nova-emblem.jpg" alt="" class="boot-emblem-img" /><span>✦</span></div>
+        <i></i><b></b>
+      </div>
+    </div>
+    <div class="boot-wordmark">
+      <span class="boot-brand">NOVA</span>
+      <span class="boot-version">COSMIC ECONOMY · V7.7</span>
+    </div>
+    <div class="boot-caption" data-i18n="verifying">Verifying secure Telegram session</div>
+    <div class="boot-loader-wrap">
+      <div class="boot-progress"><span class="boot-bar-fill"></span><em class="boot-bar-glint"></em></div>
+      <div class="boot-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell hidden">
+    <header class="topbar">
+      <button class="brand-lockup" data-action="home" aria-label="Nova home">
+        <span class="brand-gem">✦</span>
+        <span>NOVA</span>
+      </button>
+      <div class="top-actions">
+        <button id="paletteButton" class="icon-button" aria-label="Color palette" title="Color palette">◈</button>
+        <button id="themeButton" class="icon-button" aria-label="Appearance" title="Toggle appearance">◐</button>
+        <button id="languageButton" class="icon-button language-button" aria-label="Switch language" title="Switch language">EN / فارسی</button>
+      </div>
+    </header>
+
+    <main id="mainView" class="main-view">
+      <section id="homePage" class="page active-page">
+        <div class="hero-card">
+          <div class="hero-glow"></div>
+          <div class="hero-prism" aria-hidden="true"></div>
+          <div class="hero-constellation" aria-hidden="true"></div>
+          <div class="hero-profile">
+            <div class="avatar-wrap">
+              <img id="userAvatar" alt="Profile" />
+              <span class="online-dot"></span>
+            </div>
+            <div class="profile-copy">
+              <div class="eyebrow" data-i18n="welcome">WELCOME BACK</div>
+              <h1 id="userName">Player</h1>
+              <div id="userHandle" class="muted-line">Nova member</div>
+            </div>
+            <div class="hero-spark">✧</div>
+          </div>
+          <div class="hero-balance-row">
+            <div>
+              <div class="eyebrow" data-i18n="availableBalance">AVAILABLE BALANCE</div>
+              <div class="hero-amount"><span id="homeBalance">0.00</span><small>NOVA</small></div>
+            </div>
+            <button class="round-arrow" data-page="wallet" aria-label="Open wallet">↗</button>
+          </div>
+          <div class="hero-footer">
+            <span><i class="pulse-dot"></i><span data-i18n="walletSecured">Wallet secured</span></span>
+            <span id="walletShort" class="wallet-short">nova_••••••••</span>
+          </div>
+        </div>
+
+        <div id="homeShowcase" class="showcase-panel hidden">
+          <div class="showcase-head">
+            <div>
+              <div class="eyebrow" data-i18n="featuredRarity">FEATURED COLLECTION</div>
+              <h2 id="showcaseRarityTitle">Rarity Showcase</h2>
+            </div>
+            <div class="showcase-nav">
+              <button class="showcase-arrow" data-action="showcase-prev" aria-label="Previous card">‹</button>
+              <button class="showcase-arrow" data-action="showcase-next" aria-label="Next card">›</button>
+            </div>
+          </div>
+          <div id="showcaseStage" class="showcase-stage" role="region" aria-label="Featured rarity cards"></div>
+          <div id="showcaseDots" class="showcase-dots"></div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow" data-i18n="yourUniverse">YOUR UNIVERSE</div>
+            <h2 data-i18n="exploreNova">Explore Nova</h2>
+          </div>
+          <span class="section-mark">✧</span>
+        </div>
+        <div class="feature-grid">
+          <button class="feature-tile tile-wallet" data-page="wallet"><span class="tile-icon">◈</span><span class="tile-title" data-i18n="wallet">Wallet</span><span class="tile-sub" data-i18n="walletSub">Balance & transfers</span><span class="tile-arrow">↗</span></button>
+          <button class="feature-tile tile-market" data-page="marketplace"><span class="tile-icon">▦</span><span class="tile-title" data-i18n="marketplace">Marketplace</span><span class="tile-sub" data-i18n="marketSub">Collect & trade cards</span><span class="tile-arrow">↗</span></button>
+          <button class="feature-tile tile-daily" data-page="daily"><span class="tile-icon">✺</span><span class="tile-title" data-i18n="dailyReward">Daily Reward</span><span class="tile-sub" data-i18n="dailySub">Claim your bonus</span><span class="tile-arrow">↗</span></button>
+          <button class="feature-tile tile-box" data-page="lootbox"><span class="tile-icon">❖</span><span class="tile-title" data-i18n="lootBox">LootBox</span><span class="tile-sub" data-i18n="lootboxSub">Cards & NOVA prizes</span><span class="tile-arrow">↗</span></button>
+          <button class="feature-tile tile-airdrop" data-page="airdrops"><span class="tile-icon">✧</span><span class="tile-title" data-i18n="airDrops">AirDrops</span><span class="tile-sub" data-i18n="airdropSub">Redeem a code</span><span class="tile-arrow">↗</span></button>
+          <button class="feature-tile tile-auction" data-page="auction"><span class="tile-icon">♜</span><span class="tile-title" data-i18n="auctionHouse">Auction House</span><span class="tile-sub" data-i18n="auctionSub">Bid for rare cards</span><span class="tile-arrow">↗</span></button>
+          <button class="feature-tile tile-vip" data-page="vip"><span class="tile-icon">✵</span><span class="tile-title" data-i18n="novaClub">Nova Club</span><span class="tile-sub" data-i18n="clubSub">Member benefits</span><span class="tile-arrow">↗</span></button>
+          <button class="feature-tile tile-leader" data-page="leaderboard"><span class="tile-icon">♛</span><span class="tile-title" data-i18n="leaderboard">Leaderboard</span><span class="tile-sub" data-i18n="leaderSub">Top 20 players</span><span class="tile-arrow">↗</span></button>
+          <button id="controlTile" class="feature-tile tile-control hidden" data-page="control"><span class="tile-icon">⌘</span><span class="tile-title" data-i18n="controlPanel">Control Panel</span><span class="tile-sub" data-i18n="ownerTools">Owner tools</span><span class="tile-arrow">↗</span></button>
+          <button class="feature-tile tile-games" data-page="games"><span class="tile-icon">✹</span><span class="tile-title" data-i18n="miniGames">Mini Games</span><span class="tile-sub" data-i18n="gamesSub">Play & earn</span><span class="tile-arrow">↗</span></button>
+          <button class="feature-tile tile-explore" data-page="explore"><span class="tile-icon">✦</span><span class="tile-title" data-i18n="exploreTab">Explore</span><span class="tile-sub" data-i18n="exploreInNova">Explore In Nova</span><span class="tile-arrow">↗</span></button>
+        </div>
+        <div class="home-note"><span class="note-star">✦</span><span data-i18n="homeNote">A living economy, powered by players.</span><span class="note-line"></span></div>
+      </section>
+
+      <section id="walletPage" class="page">
+        <div class="page-top"><button class="back-button" data-action="back">← <span data-i18n="back">Back</span></button><span class="page-kicker">NOVA / 01</span></div>
+        <div class="page-title-row"><div><div class="eyebrow" data-i18n="yourAssets">YOUR ASSETS</div><h1 data-i18n="wallet">Wallet</h1></div><span class="title-icon icon-wallet">◈</span></div>
+        <div class="wallet-card">
+          <div class="wallet-card-top"><span class="eyebrow" data-i18n="totalAvailable">AVAILABLE NOVA</span><span class="wallet-chip">✦ NOVA</span></div>
+          <div id="walletBalance" class="wallet-big">0.00</div>
+          <div class="wallet-address-row">
+            <div class="wallet-address-copy">
+              <span class="eyebrow" data-i18n="walletAddress">WALLET ADDRESS</span>
+              <div id="walletAddress" class="address-text is-masked">nova_•••••••••••••••••••••••••••</div>
+            </div>
+            <div class="wallet-address-actions">
+              <button id="walletRevealBtn" class="copy-button" data-action="toggle-wallet-address" aria-label="Show wallet address" title="Show wallet address">👁</button>
+              <button class="copy-button" data-action="copy-address" aria-label="Copy wallet address" title="Copy wallet address">▢</button>
+            </div>
+          </div>
+          <div class="wallet-lock-row"><span data-i18n="lockedFunds">Locked funds</span><strong id="walletLocked">0.00 NOVA</strong></div>
+        </div>
+
+        <div class="wallet-analytics-grid">
+          <article class="wallet-overview-item wallet-total-card">
+            <span class="eyebrow" data-i18n="totalAssets">TOTAL ASSETS</span>
+            <strong id="walletTotalAssets">0.00 NOVA</strong>
+            <small data-i18n="availablePlusLocked">Available + locked</small>
+            <div id="walletTrendBadge" class="wallet-trend-badge">✦ Live balance curve</div>
+          </article>
+          <article id="walletChartWrap" class="wallet-chart-card">
+            <div class="wallet-chart-head">
+              <div>
+                <span class="eyebrow" data-i18n="balanceCurve">BALANCE TRAJECTORY</span>
+                <small id="walletChartRange">Last 10 settled steps</small>
+              </div>
+              <span id="walletChartDelta" class="chart-delta-pill">—</span>
+            </div>
+            <div class="wallet-svg-frame">
+              <svg id="walletHistorySvg" class="wallet-history-svg" viewBox="0 0 320 112" preserveAspectRatio="none" role="img" aria-label="Wallet balance history chart"></svg>
+              <canvas id="walletChartFx" class="wallet-chart-fx" aria-hidden="true"></canvas>
+            </div>
+            <div class="wallet-chart-foot">
+              <span id="walletChartMin">Min —</span>
+              <span id="walletChartMax">Peak —</span>
+            </div>
+          </article>
+        </div>
+
+        <button class="primary-button wide-button" data-action="open-transfer"><span>↗</span><span data-i18n="transferNova">Transfer NOVA</span></button>
+        <div class="section-heading compact"><div><div class="eyebrow" data-i18n="latestActivity">LATEST ACTIVITY</div><h2 data-i18n="recentTransactions">Recent transactions</h2></div><span id="txCount" class="count-pill">0 / 10</span></div>
+        <div id="transactionList" class="transaction-list empty-state"><div class="empty-orbit">✧</div><p data-i18n="noTransactions">No transactions yet</p></div>
+      </section>
+
+      <section id="marketplacePage" class="page">
+        <div class="page-top"><button class="back-button" data-action="back">← <span data-i18n="back">Back</span></button><span class="page-kicker">NOVA / 02</span></div>
+        <div class="page-title-row"><div><div class="eyebrow" data-i18n="playerExchange">PLAYER EXCHANGE</div><h1 data-i18n="marketplace">Marketplace</h1></div><span class="title-icon icon-market">▦</span></div>
+        <div class="exchange-overview market-overview">
+          <div class="exchange-orbit"><span>▦</span><i></i><b></b></div>
+          <div class="exchange-copy"><span class="eyebrow" data-i18n="playerMarket">PLAYER MARKET</span><strong data-i18n="marketTagline">Find your next favourite card</strong><small data-i18n="marketDescription">Browse player listings and make a deal.</small></div>
+          <div class="exchange-count"><strong id="marketTotalCount">—</strong><small data-i18n="liveListings">LIVE LISTINGS</small></div>
+        </div>
+        <div class="market-toolbar">
+          <label class="search-field"><span>⌕</span><input id="marketSearch" placeholder="Search name or card ID" data-i18n-placeholder="searchCards" /></label>
+          <button type="button" id="marketRarityBtn" class="picker-trigger" data-action="open-market-rarity-picker"><span id="marketRarityLabel" data-i18n="allRarities">All rarities</span><i>▾</i></button>
+          <button type="button" id="marketSortBtn" class="picker-trigger" data-action="open-market-sort-picker"><span id="marketSortLabel" data-i18n="newest">Newest</span><i>▾</i></button>
+        </div>
+        <div class="toolbar-actions"><button class="outline-button" data-action="my-market" data-i18n="myListings">My listings</button><button class="primary-button small-button" data-action="create-market">＋ <span data-i18n="sellCard">Sell a card</span></button></div>
+        <div id="marketGrid" class="card-grid"></div><div id="marketSentinel" class="load-sentinel"></div><div id="marketLoading" class="loading-line hidden" data-i18n="loadingMore">Loading more cards…</div>
+      </section>
+
+      <section id="dailyPage" class="page">
+        <div class="page-top"><button class="back-button" data-action="back">← <span data-i18n="back">Back</span></button><span class="page-kicker">NOVA / 03</span></div>
+        <div class="page-title-row"><div><div class="eyebrow" data-i18n="dailyDrop">DAILY DROP</div><h1 data-i18n="dailyReward">Daily Reward</h1></div><span class="title-icon icon-daily">✺</span></div>
+        <div id="dailyBurstStage" class="reward-stage">
+          <div class="reward-orbit orbit-one"></div>
+          <div class="reward-orbit orbit-two"></div>
+          <div class="reward-shockwave wave-a"></div>
+          <div class="reward-shockwave wave-b"></div>
+          <div class="daily-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div id="rewardCrystal" class="reward-crystal"><span>✦</span></div>
+          <div class="reward-spark spark-one">✧</div>
+          <div class="reward-spark spark-two">✦</div>
+          <div id="dailyWinOverlay" class="daily-win-overlay hidden">
+            <small data-i18n="rewardUnlocked">REWARD CLAIMED</small>
+            <strong id="dailyWinAmount">+0.00 NOVA</strong>
+          </div>
+          <div class="reward-stage-label" data-i18n="fortuneAwaits">A little fortune awaits</div>
+        </div>
+        <div class="daily-card">
+          <div class="daily-stats">
+            <div><span class="eyebrow" data-i18n="claimsRemaining">CLAIMS REMAINING</span><strong id="dailyRemaining">—</strong></div>
+            <div><span class="eyebrow" data-i18n="rewardRange">REWARD RANGE</span><strong id="dailyRange">—</strong></div>
+          </div>
+          <div id="dailyTimerWrap" class="timer-wrap hidden"><span data-i18n="nextWindow">Next window in</span><strong id="dailyTimer">00:00:00</strong></div>
+          <button id="claimDailyButton" class="primary-button wide-button" data-action="claim-daily"><span>✧</span><span data-i18n="claimReward">Claim reward</span></button>
+          <p id="dailyMessage" class="status-message" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="airdropsPage" class="page">
+        <div class="page-top"><button class="back-button" data-action="back">← <span data-i18n="back">Back</span></button><span class="page-kicker">NOVA / 05</span></div>
+        <div class="page-title-row"><div><div class="eyebrow" data-i18n="communityGifts">COMMUNITY GIFTS</div><h1 data-i18n="airDrops">AirDrops</h1></div><span class="title-icon icon-airdrop">✧</span></div>
+        <div class="airdrop-art">
+          <div class="airdrop-beam"></div>
+          <div class="airdrop-ring-outer"></div>
+          <div class="airdrop-ring"><span>✦</span></div>
+          <i class="airdrop-star star-a">✧</i>
+          <i class="airdrop-star star-b">✦</i>
+          <i class="airdrop-star star-c">◈</i>
+        </div>
+        <div class="content-card redeem-card">
+          <h2 data-i18n="redeemCode">Redeem a gift code</h2>
+          <p data-i18n="redeemCopy">Enter a code shared in the official Nova updates channel.</p>
+          <input id="airdropCode" class="text-input code-input" placeholder="ENTER YOUR CODE" maxlength="40" />
+          <button class="primary-button wide-button" data-action="redeem-airdrop" data-i18n="redeemNow">Redeem now</button>
+          <button class="outline-button wide-button channel-cta-button" data-action="open-updates-channel">
+            <span>◈</span>
+            <span data-i18n="checkNewCodes">Check for new gift codes</span>
+            <span>↗</span>
+          </button>
+          <p id="airdropMessage" class="status-message"></p>
+        </div>
+      </section>
+
+      <section id="auctionPage" class="page">
+        <div class="page-top"><button class="back-button" data-action="back">← <span data-i18n="back">Back</span></button><span class="page-kicker">NOVA / 06</span></div>
+        <div class="page-title-row"><div><div class="eyebrow" data-i18n="liveBidding">LIVE BIDDING</div><h1 data-i18n="auctionHouse">Auction House</h1></div><span class="title-icon icon-auction">♜</span></div>
+        <div class="exchange-overview auction-overview">
+          <div class="exchange-orbit"><span>♜</span><i></i><b></b></div>
+          <div class="exchange-copy"><span class="eyebrow" data-i18n="auctionRoom">AUCTION ROOM</span><strong data-i18n="auctionTagline">Compete for rare finds</strong><small data-i18n="auctionDescription">Follow the bids and claim the card you want.</small></div>
+          <div class="exchange-count"><strong id="auctionTotalCount">—</strong><small data-i18n="activeAuctions">ACTIVE AUCTIONS</small></div>
+        </div>
+        <div class="market-toolbar">
+          <label class="search-field"><span>⌕</span><input id="auctionSearch" placeholder="Search name or card ID" data-i18n-placeholder="searchCards" /></label>
+          <button type="button" id="auctionRarityBtn" class="picker-trigger" data-action="open-auction-rarity-picker"><span id="auctionRarityLabel" data-i18n="allRarities">All rarities</span><i>▾</i></button>
+          <button type="button" id="auctionSortBtn" class="picker-trigger" data-action="open-auction-sort-picker"><span id="auctionSortLabel" data-i18n="newest">Newest</span><i>▾</i></button>
+        </div>
+        <div class="toolbar-actions"><button class="outline-button" data-action="my-auctions" data-i18n="myAuctions">My auctions</button><button class="primary-button small-button" data-action="create-auction">＋ <span data-i18n="listForAuction">List a card</span></button></div>
+        <div id="auctionGrid" class="card-grid"></div><div id="auctionSentinel" class="load-sentinel"></div><div id="auctionLoading" class="loading-line hidden" data-i18n="loadingMore">Loading more cards…</div>
+      </section>
+
+      <section id="vipPage" class="page club-exclusive-page">
+        <div class="page-top"><button class="back-button" data-action="back">← <span data-i18n="back">Back</span></button><span class="page-kicker">NOVA / 07 · OBSIDIAN CLUB</span></div>
+        <div class="page-title-row"><div><div class="eyebrow" data-i18n="membership">EXCLUSIVE MEMBERSHIP</div><h1 data-i18n="novaClub">Nova Club</h1></div><span class="title-icon icon-vip">✵</span></div>
+
+        <div class="club-hero-card">
+          <div class="club-hero-shimmer" aria-hidden="true"></div>
+          <div class="club-hero-orb">✵</div>
+          <div class="eyebrow">NOVA CLUB PASS</div>
+          <h2 id="clubStatus">Checking membership…</h2>
+          <div id="clubExpiryCountdown" class="club-countdown-chip hidden">
+            <span>◷</span>
+            <strong id="clubCountdownValue">—</strong>
+          </div>
+          <p data-i18n="clubTagline">30-day login calendar, Casino Cashback, and private member prestige.</p>
+          <div class="club-price-line"><span data-i18n="membershipFrom">Membership from</span><strong id="clubStartingPrice">— NOVA</strong></div>
+        </div>
+
+        <details class="content-card club-login-card club-calendar-disclosure" open>
+          <summary class="section-heading compact">
+            <div>
+              <div class="eyebrow" data-i18n="clubCalendarEyebrow">30-DAY REWARD CALENDAR</div>
+              <h2><span data-i18n="loginRewardTitle">Login Reward</span> · <span id="clubLoginProgress">Cycle 1 · Day 1</span></h2>
+            </div>
+            <span class="section-mark">✦</span>
+          </summary>
+          <div id="clubLoginCalendar" class="club-calendar"></div>
+          <button id="clubClaimReward" class="primary-button wide-button club-gold-btn" data-action="club-claim" disabled>Claim today's reward</button>
+          <p class="muted-note" data-i18n="clubCalendarHint">Days must be claimed sequentially. Cycle restarts smoothly after day 30.</p>
+        </details>
+
+        <div class="content-card club-buy-card">
+          <div class="section-heading compact">
+            <div>
+              <div class="eyebrow" id="clubBuyEyebrow">MEMBERSHIP PASS</div>
+              <h2 id="clubBuyTitle">Get Nova Club</h2>
+            </div>
+            <span class="club-pass-mark">✦</span>
+          </div>
+          <div class="full-label">
+            <span data-i18n="choosePlan">Select duration</span>
+            <button type="button" id="clubPlanBtn" class="picker-trigger wide-picker" data-action="open-club-plan-picker">
+              <span id="clubPlanLabel">Choose a plan…</span><i>▾</i>
+            </button>
+          </div>
+          <div class="club-price-breakdown">
+            <div><span data-i18n="subscription">Subscription</span><strong id="clubBasePrice">— NOVA</strong></div>
+            <div><span data-i18n="netFee">Net fee</span><strong id="clubNetFee">— NOVA</strong></div>
+          </div>
+          <div class="club-total"><span data-i18n="totalToPay">Total</span><strong id="clubPurchaseCost">— NOVA</strong></div>
+          <button id="clubPurchaseBtn" class="primary-button wide-button club-gold-btn" data-action="club-purchase">
+            <span id="clubPurchaseBtnLabel">Activate membership</span> <span>↗</span>
+          </button>
+          <small class="club-secure-note" data-i18n="clubServerNote">All durations stack directly onto active memberships.</small>
+        </div>
+
+        <div class="content-card club-cashback-card compact-cashback">
+          <div class="club-cashback-top">
+            <div>
+              <div class="eyebrow">CASINO CASHBACK</div>
+              <strong id="clubCashbackBalance" class="club-cashback-num">0.00 NOVA</strong>
+            </div>
+            <button id="clubCashbackWithdraw" class="outline-button small-button" data-action="club-cashback-withdraw" disabled data-i18n="withdraw">Withdraw</button>
+          </div>
+          <p id="clubCashbackInfo" class="muted-note">Cashback details are loading…</p>
+        </div>
+      </section>
+
+      <section id="leaderboardPage" class="page">
+        <div class="page-top"><button class="back-button" data-action="back">← <span data-i18n="back">Back</span></button><span class="page-kicker">NOVA / 08 · TOP 20</span></div>
+        <div class="page-title-row"><div><div class="eyebrow" data-i18n="hallOfPlayers">HALL OF PLAYERS</div><h1 data-i18n="leaderboard">Leaderboard</h1></div><span class="title-icon icon-leader">♛</span></div>
+        <div class="segmented-tabs">
+          <button class="active" data-board="wealth" data-i18n="topWealth">Top wealth</button>
+          <button data-board="transfers" data-i18n="dailyVolume">Daily volume</button>
+          <button data-board="cards" data-i18n="mostCards">Most cards</button>
+        </div>
+        <div id="leaderboardPodium" class="leaderboard-podium hidden"></div>
+        <div id="leaderboardList" class="leaderboard-list"></div>
+        <div id="leaderboardUpdated" class="muted-note"></div>
+      </section>
+
+      <section id="controlPage" class="page">
+        <div class="page-top"><button class="back-button" data-action="back">← <span data-i18n="back">Back</span></button><span class="page-kicker">NOVA / OWNER</span></div>
+        <div class="page-title-row"><div><div class="eyebrow" data-i18n="systemOverview">SYSTEM OVERVIEW</div><h1 data-i18n="controlPanel">Control Panel</h1></div><span class="title-icon icon-control">⌘</span></div>
+        <div id="ownerStats" class="stats-grid"></div>
+        <p class="muted-note owner-hint">Choose a section to open its controls. Each section saves independently.</p>
+        <div class="owner-sections">
+          <details class="owner-section">
+            <summary class="owner-section-head"><div><div class="eyebrow">00 / HOME SHOWCASE</div><h2>Rarity Art Showcase</h2></div><span>✦</span></summary>
+            <div class="owner-section-body">
+              <p class="muted-note">Choose which rarity's card artworks appear in the interactive showcase on the Home page. Updates apply immediately.</p>
+              <label class="full-label">
+                <span>Featured showcase rarity</span>
+                <select id="homeShowcaseRarity" class="text-input"></select>
+              </label>
+              <button class="primary-button small-button" data-action="save-showcase-settings">Save showcase rarity</button>
+            </div>
+          </details>
+          <details class="owner-section"><summary class="owner-section-head"><div><div class="eyebrow">01 / TRANSFERS</div><h2 data-i18n="transferSettings">Transfer settings</h2></div><span>↗</span></summary><div class="owner-section-body"><div class="form-grid"><label><span>Fee (%)</span><input id="transferFee" class="text-input" type="number" step="0.01" min="0" max="100" /></label><label><span>Fee cap (NOVA)</span><input id="transferCap" class="text-input" type="number" step="0.01" min="0" /></label><label><span>Minimum transfer</span><input id="transferMin" class="text-input" type="number" step="0.01" min="0" /></label></div><button class="primary-button small-button" data-action="save-transfer-settings">Save settings</button></div></details>
+          <details class="owner-section"><summary class="owner-section-head"><div><div class="eyebrow">02 / MARKETPLACE</div><h2>Marketplace settings</h2></div><span>▦</span></summary><div class="owner-section-body"><div class="form-grid"><label><span>Fee (%)</span><input id="marketFee" class="text-input" type="number" step="0.01" min="0" max="100" /></label><label><span>Fee cap (NOVA)</span><input id="marketCap" class="text-input" type="number" step="0.01" min="0" /></label></div><label class="full-label"><span>Allowed rarities (unchecked = blocked; leave all unchecked to allow all)</span><div id="marketplaceRarityAllow" class="rarity-allow-grid"></div></label><button class="primary-button small-button" data-action="save-market-settings">Save settings</button><button class="outline-button small-button" data-action="cleanup">Clean expired listings</button></div></details>
+          <details class="owner-section"><summary class="owner-section-head"><div><div class="eyebrow">03 / DAILY REWARD</div><h2>Daily Reward settings</h2></div><span>✺</span></summary><div class="owner-section-body"><div class="form-grid"><label><span>Claims per window</span><input id="dailyClaims" class="text-input" type="number" min="1" max="100" /></label><label><span>Minimum reward</span><input id="dailyMin" class="text-input" type="number" step="0.01" min="0" /></label><label><span>Maximum reward</span><input id="dailyMax" class="text-input" type="number" step="0.01" min="0" /></label></div><button class="primary-button small-button" data-action="save-daily-settings">Save settings</button></div></details>
+          <details class="owner-section"><summary class="owner-section-head"><div><div class="eyebrow">04 / AIRDROPS</div><h2>Airdrop codes</h2></div><span>✧</span></summary><div class="owner-section-body"><div class="form-grid"><label><span>Gift code</span><input id="newDropCode" class="text-input" maxlength="40" placeholder="NOVA2026" /></label><label><span>Reward (NOVA)</span><input id="newDropReward" class="text-input" type="number" step="0.01" min="0.01" /></label><label><span>Use limit (blank = 100,000 system cap)</span><input id="newDropLimit" class="text-input" type="number" min="1" /></label></div><button class="primary-button small-button" data-action="create-airdrop">Create code</button><div id="airdropAdminList" class="admin-code-list"></div></div></details>
+          <details class="owner-section"><summary class="owner-section-head"><div><div class="eyebrow">05 / AUCTIONS</div><h2>Auction settings</h2></div><span>♜</span></summary><div class="owner-section-body"><div class="form-grid"><label><span>Fee (%)</span><input id="auctionFee" class="text-input" type="number" step="0.01" min="0" max="100" /></label><label><span>Fee cap (NOVA)</span><input id="auctionCap" class="text-input" type="number" step="0.01" min="0" /></label><label><span>Anti-snipe extension (minutes)</span><input id="auctionExtension" class="text-input" type="number" min="0" /></label></div><div class="owner-editor-head"><div><strong>Minimum bid increments</strong><small>Define contiguous price bands and the minimum increment in each band.</small></div><button class="outline-button small-button" data-action="add-auction-range">＋ Add range</button></div><div id="auctionBidStepEditor" class="auction-step-editor"></div><label class="full-label"><span>Allowed rarities (unchecked = blocked; leave all unchecked to allow all)</span><div id="auctionRarityAllow" class="rarity-allow-grid"></div></label><button class="primary-button small-button" data-action="save-auction-settings">Save settings</button><button class="outline-button small-button" data-action="cleanup">Clean expired auctions</button></div></details>
+          <details class="owner-section"><summary class="owner-section-head"><div><div class="eyebrow">06 / NOVA CLUB</div><h2>Nova Club &amp; Cashback</h2></div><span>✵</span></summary><div class="owner-section-body">
+            <div class="form-grid"><label class="hidden"><span>Legacy price per day (NOVA)</span><input id="clubPricePerDaySetting" class="text-input" type="number" min="0" step="0.01" /></label><label><span>Net fee on purchase (%)</span><input id="clubNetFeeSetting" class="text-input" type="number" min="0" max="100" step="0.01" /></label><label class="toggle-setting"><span>Casino CashBack enabled</span><input id="cashbackEnabled" type="checkbox" /></label><label><span>Cashback from net losses (%)</span><input id="cashbackPercent" class="text-input" type="number" min="0" max="100" step="0.01" /></label><label><span>Minimum cashback withdrawal (NOVA)</span><input id="cashbackMinimum" class="text-input" type="number" min="0" step="0.01" /></label></div>
+            <div class="owner-editor-head"><div><strong>Subscription plans</strong><small>Set the allowed duration and final base price for each membership option.</small></div><button class="outline-button small-button" data-action="add-club-plan">＋ Add plan</button></div><div id="clubPlanEditor" class="club-plan-editor"></div>
+            <div class="owner-editor-head"><div><strong>30-day Login Reward calendar</strong><small>Each day can grant NOVA, a random card of a selected rarity, or a configured LootBox.</small></div></div><div id="clubLoginRewards" class="club-reward-editor"></div><button class="primary-button small-button" data-action="save-club-settings">Save Nova Club settings</button>
+            <div class="owner-subdivider"></div><div class="eyebrow">MANUAL MEMBERSHIP GRANT</div><div class="form-grid"><label><span>Target user ID</span><input id="clubGrantUser" class="text-input" type="number" min="1" /></label><label><span>Duration (days)</span><input id="clubGrantDays" class="text-input" type="number" min="1" max="3650" /></label></div><button class="outline-button small-button" data-action="grant-club-membership">Grant Nova Club</button>
+          </div></details>
+          <details class="owner-section">
+            <summary class="owner-section-head"><div><div class="eyebrow">07 / LOOTBOX STUDIO</div><h2>LootBox Visual Builder</h2></div><span>❖</span></summary>
+            <div class="owner-section-body">
+              <div class="owner-editor-head">
+                <div>
+                  <strong>Visual LootBox Builder</strong>
+                  <small>Create themed crates visually with Epic, Legendary, or Ultimate presets — no JSON editing needed.</small>
+                </div>
+              </div>
+              <div class="lootbox-preset-bar">
+                <button class="outline-button tiny-button preset-btn-epic" data-action="add-lootbox-preset" data-preset="epic">＋ Epic (Purple)</button>
+                <button class="outline-button tiny-button preset-btn-legendary" data-action="add-lootbox-preset" data-preset="legendary">＋ Legendary (Orange)</button>
+                <button class="outline-button tiny-button preset-btn-ultimate" data-action="add-lootbox-preset" data-preset="ultimate">＋ Ultimate (Cosmic)</button>
+              </div>
+              <div id="lootboxBuilder" class="lootbox-builder"></div>
+              <div class="row-actions" style="margin-top:12px">
+                <button class="primary-button small-button" data-action="save-lootboxes-catalogue">Save all LootBoxes</button>
+              </div>
+              <div class="owner-subdivider"></div>
+              <div class="eyebrow">FREE OPENING GRANT</div>
+              <div class="form-grid" style="margin-top:8px">
+                <label><span>LootBox model</span><select id="lootboxGrantBox" class="text-input"></select></label>
+                <label><span>Target (Telegram ID or all)</span><input id="lootboxGrantTarget" class="text-input" type="text" value="all" placeholder="all or 123456789" /></label>
+              </div>
+              <button class="outline-button small-button" data-action="grant-free-lootbox">Grant free opening · confirmation required</button>
+            </div>
+          </details>
+          <details class="owner-section"><summary class="owner-section-head"><div><div class="eyebrow">08 / MINI GAMES</div><h2>Mini Games settings</h2></div><span>✹</span></summary><div class="owner-section-body">
+            <details class="owner-nested" open><summary>MINES settings</summary>
+              <div class="form-grid">
+                <label><span>Minimum bet (NOVA)</span><input id="minesMinBet" class="text-input" type="number" step="0.01" min="0.01" /></label>
+                <label><span>Maximum bet (NOVA)</span><input id="minesMaxBet" class="text-input" type="number" step="0.01" min="0.01" /></label>
+                <label><span>Base house edge (%)</span><input id="minesHouseEdge" class="text-input" type="number" step="0.01" min="0" max="50" /></label>
+                <label><span>Dynamic max edge (%)</span><input id="minesDynamicMaxEdge" class="text-input" type="number" step="0.01" min="0" max="50" /></label>
+                <label><span>Custom minimum bombs</span><input id="minesCustomMin" class="text-input" type="number" min="1" max="24" /></label>
+                <label><span>Custom maximum bombs</span><input id="minesCustomMax" class="text-input" type="number" min="1" max="24" /></label>
+              </div>
+              <button class="primary-button small-button" data-action="save-mines-settings">Save Mines settings</button>
+            </details>
+            <details class="owner-nested"><summary>PLINKO settings</summary><div class="form-grid"><label class="toggle-setting"><span>Plinko enabled</span><input id="plinkoEnabled" type="checkbox" /></label><label><span>Minimum bet (NOVA)</span><input id="plinkoMinBet" class="text-input" type="number" step="0.01" min="0.01" /></label><label><span>Maximum bet (NOVA)</span><input id="plinkoMaxBet" class="text-input" type="number" step="0.01" min="0.01" /></label><label><span>House edge (%)</span><input id="plinkoHouseEdge" class="text-input" type="number" step="0.01" min="0" max="50" /></label></div>
+            <p class="muted-note">Each table contains 13 symmetric base multipliers from the far-left bucket to the far-right bucket. The backend normalizes its weighted return to the configured house edge.</p>
+            <div class="plinko-table-editor"><h3>Low risk · 13 bucket multipliers</h3><div id="plinkoLowMultipliers" class="plinko-multiplier-grid" data-plinko-table="plinko_low_multipliers"></div></div>
+            <div class="plinko-table-editor"><h3>Medium risk · 13 bucket multipliers</h3><div id="plinkoMediumMultipliers" class="plinko-multiplier-grid" data-plinko-table="plinko_medium_multipliers"></div></div>
+            <div class="plinko-table-editor"><h3>High risk · 13 bucket multipliers</h3><div id="plinkoHighMultipliers" class="plinko-multiplier-grid" data-plinko-table="plinko_high_multipliers"></div></div>
+            <button class="primary-button small-button" data-action="save-plinko-settings">Save Plinko settings</button></details>
+            <details class="owner-nested"><summary>SLOT settings</summary><div class="form-grid"><label class="toggle-setting"><span>Slot enabled</span><input id="slotEnabled" type="checkbox" /></label><label><span>Minimum bet (NOVA)</span><input id="slotMinBet" class="text-input" type="number" min="0.01" step="0.01" /></label><label><span>Maximum bet (NOVA)</span><input id="slotMaxBet" class="text-input" type="number" min="0.01" step="0.01" /></label></div><div class="slot-payout-summary"><b>Reel payout profile</b><p>Scores <strong>1–64</strong> map 1-to-1 to BAR / 🍇 / 🍋 / 7️⃣ reel triples (1 = BAR BAR BAR, 31 = 🍋 7️⃣ 🍇, 64 = 7️⃣ 7️⃣ 7️⃣ jackpot). Set contiguous bands from 1 through 64 below.</p><strong class="slot-jackpot-setting">Score 64 · 777 jackpot: <span id="slotJackpotSettingMultiplier">10×</span></strong></div><div class="owner-editor-head"><div><strong>Score bands &amp; payout multipliers</strong><small>Ranges must cover 1–64 without gaps or overlaps. Multiplier limit: 0–10×.</small></div><button class="outline-button small-button" data-action="add-slot-range">＋ Add payout band</button></div><div id="slotScoreRangeEditor" class="slot-score-range-editor"></div><button class="primary-button small-button" data-action="save-slot-settings">Save Slot settings</button></details>
+          </div></details>
+          <details class="owner-section"><summary class="owner-section-head"><div><div class="eyebrow">09 / PROJECT RESERVE</div><h2>Nova Treasury</h2></div><span>⬡</span></summary><div class="owner-section-body treasury-section"><div class="treasury-balance"><span>Reserve balance</span><strong id="treasuryBalance">0.00 NOVA</strong></div><div class="address-text" id="treasuryAddress">nova_—</div><div class="form-grid"><label><span>Target user ID</span><input id="treasuryTarget" class="text-input" type="number" min="1" /></label><label><span>Amount</span><input id="treasuryAmount" class="text-input" type="number" step="0.01" min="0.01" /></label></div><div class="row-actions"><button class="primary-button small-button" data-action="treasury-transfer">Transfer from Treasury</button><button class="danger-button small-button" data-action="treasury-burn">Burn from Treasury</button></div></div></details>
+          <details class="owner-section"><summary class="owner-section-head"><div><div class="eyebrow">10 / PLAYER DIRECTORY</div><h2>User information &amp; wallet tools</h2></div><span>◎</span></summary><div class="owner-section-body"><p class="muted-note">Search by Telegram user ID or complete Nova wallet address. Wallet adjustments are audited and require a final swipe confirmation.</p><div class="form-grid"><label class="full-label"><span>Telegram ID or Nova wallet</span><input id="ownerUserQuery" class="text-input" type="text" placeholder="123456789 or nova_…" /></label></div><button class="primary-button small-button" data-action="lookup-owner-user">Find player</button><div id="ownerUserResult" class="owner-user-result"><div class="muted-note">No player selected yet.</div></div></div></details>
+          <details class="owner-section"><summary class="owner-section-head"><div><div class="eyebrow">11 / EXPLORE UNIVERSE</div><h2>Nova Universe USD Price</h2></div><span>✦</span></summary><div class="owner-section-body"><p class="muted-note">Set the 4-decimal USD simulation floor and ceiling for the NOVA/USD 24h chart in Explore In Nova.</p><div class="form-grid"><label><span>Minimum USD price (4dp)</span><input id="novaPriceMinUsd" class="text-input" type="number" step="0.0001" min="0.0001" max="1000000" placeholder="0.0100" /></label><label><span>Maximum USD price (4dp)</span><input id="novaPriceMaxUsd" class="text-input" type="number" step="0.0001" min="0.0001" max="1000000" placeholder="0.1500" /></label></div><button class="primary-button small-button" data-action="save-nova-price-settings">Save NOVA USD bounds</button></div></details>
+        </div><p id="ownerMessage" class="status-message"></p>
+      </section>
+
+      <section id="lootboxPage" class="page">
+        <div class="page-top"><button class="back-button" data-action="back">← <span data-i18n="back">Back</span></button><span class="page-kicker">NOVA / LOOTBOX</span></div>
+        <div class="page-title-row"><div><div class="eyebrow">FORTUNE FAVOURS THE BOLD</div><h1 data-i18n="lootBox">LootBox</h1></div><span class="title-icon icon-loot">❖</span></div>
+        <div class="lootbox-hero" id="lootboxHero">
+          <div class="lootbox-glow"></div>
+          <div class="lootbox-beams" aria-hidden="true"><i></i><i></i></div>
+          <div class="lootbox-particle particle-one"></div>
+          <div class="lootbox-particle particle-two"></div>
+          <div class="lootbox-particle particle-three"></div>
+          <div class="lootbox-particle particle-four"></div>
+          <div class="lootbox-crate" id="lootboxCrate"><span class="crate-top">✦</span><span class="crate-core">❖</span><span class="crate-rune">✧</span></div>
+          <div class="lootbox-hero-copy">
+            <strong>One box. Endless possibilities.</strong>
+            <small>Cards from your favourite rarities and NOVA rewards await.</small>
+          </div>
+        </div>
+        <div class="lootbox-stats"><div><small>OPENING PRICE</small><strong id="lootboxPriceLabel">— NOVA</strong></div><div><small>FREE OPENS</small><strong id="lootboxFreeCount">0</strong></div></div>
+        <div id="lootboxBoxes" class="lootbox-boxes"></div>
+        <div id="lootboxDisabled" class="empty-state hidden"><p>LootBox is temporarily unavailable.</p></div>
+        <button id="lootboxOpenButton" class="primary-button wide-button" data-action="open-lootbox">✦ Open LootBox</button>
+        <div class="section-heading compact"><div><div class="eyebrow">THE DROP TABLE</div><h2>Possible rewards</h2></div><span class="section-mark">✧</span></div>
+        <div id="lootboxPrizeList" class="lootbox-prize-list"></div>
+        <button id="lootboxPrizeToggle" class="text-button hidden" data-action="toggle-lootbox-prizes">Show all rewards</button>
+        <div id="lootboxResult" class="lootbox-result hidden"></div>
+      </section>
+
+      <section id="gamesPage" class="page">
+        <div class="page-top"><button class="back-button" data-action="back">← <span data-i18n="back">Back</span></button><span class="page-kicker">NOVA / 10</span></div>
+        <div class="page-title-row"><div><div class="eyebrow">PLAY YOUR WAY</div><h1 data-i18n="miniGames">Mini Games</h1></div><span class="title-icon icon-games">✹</span></div>
+        <div class="game-category-grid"><button class="game-category-card" data-page="singleGames"><span class="category-art solo-art">✦</span><span class="category-copy"><strong>Single Player</strong><small>Play on your own and test your luck</small></span><span class="category-arrow">↗</span></button><button class="game-category-card" data-page="twoPlayerGames"><span class="category-art duo-art">♟</span><span class="category-copy"><strong>Two Player</strong><small>Challenge another Nova player</small></span><span class="category-arrow">↗</span></button></div>
+      </section>
+
+      <section id="singleGamesPage" class="page">
+        <div class="page-top"><button class="back-button" data-action="back">← <span data-i18n="back">Back</span></button><span class="page-kicker">MINI GAMES / SOLO</span></div>
+        <div class="page-title-row"><div><div class="eyebrow">SINGLE PLAYER</div><h1>Solo games</h1></div><span class="title-icon icon-games">✦</span></div>
+        <div class="game-list-grid">
+          <button class="game-list-card mines-list-card" data-page="mines"><span class="mini-game-art">▦</span><span><strong>Mines</strong><small>Find safe tiles, grow your multiplier, cash out before a bomb.</small><em>Dynamic edge · 3 modes · NOVA bets</em></span><b>↗</b></button>
+          <button class="game-list-card plinko-list-card" data-page="plinko"><span class="mini-game-art">✣</span><span><strong>Plinko</strong><small>Drop a ball through glowing cosmic pegs and land in a bucket.</small><em>3 risk levels · smooth gravity</em></span><b>↗</b></button>
+          <button class="game-list-card slot-list-card" data-page="slot"><span class="mini-game-art">🎰</span><span><strong>Slot</strong><small>Spin three reels and try to hit the 777 jackpot.</small><em>64 server-generated outcomes · scores 1–64 · max 10×</em></span><b>↗</b></button>
+        </div>
+      </section>
+
+      <section id="twoPlayerGamesPage" class="page">
+        <div class="page-top"><button class="back-button" data-action="back">← <span data-i18n="back">Back</span></button><span class="page-kicker">MINI GAMES / DUO</span></div>
+        <div class="page-title-row"><div><div class="eyebrow">TWO PLAYER</div><h1>Challenge a player</h1></div><span class="title-icon icon-games">♟</span></div>
+        <div class="duo-coming"><div class="placeholder-art">♟</div><h2>Head-to-head games</h2><p>Multiplayer games are reserved for the next game release. This section is ready to grow without changing the Mini Games layout.</p><span class="coming-badge">✧ Coming soon</span></div>
+      </section>
+
+      <section id="minesPage" class="page">
+        <div class="page-top"><button class="back-button" data-action="back">← <span data-i18n="back">Back</span></button><span class="page-kicker">SINGLE PLAYER / MINES</span></div>
+        <div class="page-title-row"><div><div class="eyebrow">PICK YOUR RISK</div><h1>Mines</h1></div><span class="title-icon icon-games">▦</span></div>
+        <div id="minesSetupPanel" class="mines-setup-panel">
+          <div class="mines-mode-grid">
+            <button class="mines-mode-card selected" data-action="select-mines-mode" data-mode="bomb"><span class="mode-cells mode-cells-9">✦</span><strong>1 Bomb</strong><small>3 × 3 board · 1 bomb</small><em>Lower risk</em></button>
+            <button class="mines-mode-card" data-action="select-mines-mode" data-mode="classic"><span class="mode-cells mode-cells-16">✦✦</span><strong>Classic</strong><small>4 × 4 board · 5 bombs</small><em>Balanced risk</em></button>
+            <button class="mines-mode-card" data-action="select-mines-mode" data-mode="custom"><span class="mode-cells mode-cells-25">✧</span><strong>Custom</strong><small>5 × 5 board · your bomb count</small><em>Set your risk</em></button>
+          </div>
+          <div id="minesCustomFields" class="mines-custom-fields hidden"><label class="full-label">Number of bombs <input id="minesBombCount" class="text-input" type="number" min="5" max="24" value="5" /></label><p id="minesCustomHint" class="muted-note">Choose between 5 and 24 bombs.</p></div>
+          <div class="mines-bet-card"><div><span class="eyebrow">YOUR STAKE</span><small id="minesBetRange">Min — · Max — NOVA</small></div><label><input id="minesStake" class="text-input" type="number" step="0.01" min="0.01" placeholder="10.00" /> <b>NOVA</b></label></div>
+          <div id="minesEdgeBadge" class="mines-equation-note">Dynamic edge scales smoothly from 6.00% as multiplier climbs</div>
+          <button class="primary-button wide-button" data-action="start-mines">Start game <span>↗</span></button>
+        </div>
+        <div id="minesGamePanel" class="mines-game-panel hidden">
+          <div class="mines-live-stats">
+            <div><small>YOUR BET</small><strong id="minesLiveBet">0.00 NOVA</strong></div>
+            <div><small>MULTIPLIER</small><strong id="minesLiveMultiplier">—</strong></div>
+            <div><small>CASHOUT</small><strong id="minesLivePayout">—</strong></div>
+          </div>
+          <p id="minesGameMessage" class="mines-game-message">Choose a tile to reveal it.</p>
+          <div id="minesBoard" class="mines-board"></div>
+          <button id="minesCashoutButton" class="primary-button wide-button" data-action="cashout-mines" disabled>Cash out</button>
+          <button id="minesCancelButton" class="outline-button wide-button mines-cancel-button hidden" data-action="cancel-mines">Cancel round · return stake</button>
+          <button class="outline-button wide-button mines-new-game hidden" data-action="new-mines">New game</button>
+        </div>
+      </section>
+
+      <section id="slotPage" class="page">
+        <div class="page-top"><button class="back-button" data-action="back">← <span data-i18n="back">Back</span></button><span class="page-kicker">SINGLE PLAYER / SLOT</span></div>
+        <div class="page-title-row"><div><div class="eyebrow">SPIN THE REELS</div><h1>Slot</h1></div><span class="title-icon icon-games">🎰</span></div>
+        <div id="slotDisabled" class="empty-state hidden"><p>Slot is temporarily unavailable.</p></div>
+        <div class="slot-machine">
+          <div class="slot-machine-topline"><span>✦ NOVA ROYALE</span><b>777 JACKPOT · <span id="slotJackpotMultiplier">10×</span></b></div>
+          <div class="slot-machine-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="slot-reels"><div class="slot-reel">🍋</div><div class="slot-reel is-seven">7️⃣</div><div class="slot-reel">🍇</div></div>
+          <div class="slot-machine-footer"><span>64 OUTCOMES</span><span>·</span><span>1–64</span></div>
+        </div>
+        <div class="content-card slot-controls"><div class="eyebrow">YOUR STAKE</div><div class="slot-bet-row"><input id="slotBet" class="text-input" type="number" min="0.01" step="0.01" value="10.00" /><b>NOVA</b></div><small id="slotBetRange" class="muted-note">Min — · Max — NOVA</small><button id="slotPlayButton" class="primary-button wide-button" data-action="slot-play">SPIN</button><div id="slotOutcome" class="slot-outcome hidden" aria-live="polite"></div></div>
+      </section>
+
+      <section id="plinkoPage" class="page">
+        <div class="page-top"><button class="back-button" data-action="back">← <span data-i18n="back">Back</span></button><span class="page-kicker">SINGLE PLAYER / PLINKO</span></div>
+        <div class="page-title-row"><div><div class="eyebrow">LET GRAVITY DECIDE</div><h1>Plinko</h1></div><span class="title-icon icon-games">✣</span></div>
+        <div id="plinkoDisabled" class="empty-state hidden"><p>Plinko is temporarily unavailable.</p></div>
+        <div class="plinko-machine">
+          <div class="plinko-machine-head"><span>12 ROWS · 13 BUCKETS</span><b id="plinkoRiskBadge">MEDIUM RISK</b></div>
+          <div class="plinko-board-wrap"><svg id="plinkoSvg" class="plinko-svg" viewBox="0 0 340 390" role="img" aria-label="Animated Plinko board"></svg></div>
+          <div class="plinko-result hidden" id="plinkoOutcome" aria-live="polite"></div>
+        </div>
+        <div class="plinko-control-panel">
+          <div class="plinko-risk-label"><span class="eyebrow">CHOOSE YOUR RISK</span><span id="plinkoBetRange" class="muted-note">Min — · Max — NOVA</span></div>
+          <div class="plinko-risk-grid">
+            <button class="plinko-risk-card" data-action="select-plinko-risk" data-risk="low"><strong>Low</strong><small>Steadier returns</small></button>
+            <button class="plinko-risk-card selected" data-action="select-plinko-risk" data-risk="medium"><strong>Medium</strong><small>Balanced swings</small></button>
+            <button class="plinko-risk-card" data-action="select-plinko-risk" data-risk="high"><strong>High</strong><small>Bigger extremes</small></button>
+          </div>
+          <label class="full-label">Your stake <span class="plinko-stake-input"><input id="plinkoStake" class="text-input" type="number" step="0.01" min="0.01" value="10.00" /><b>NOVA</b></span></label>
+          <button id="plinkoDropButton" class="primary-button wide-button plinko-drop-button" data-action="drop-plinko">Drop the ball <span>✦</span></button>
+          <p class="mines-equation-note">The 12 left/right deflections and the final bucket are selected by the server.</p>
+        </div>
+      </section>
+
+      <section id="explorePage" class="page explore-page">
+        <div id="exploreSpaceViewport" class="explore-space-viewport">
+          <canvas id="exploreSpaceCanvas" class="explore-space-canvas"></canvas>
+
+          <div id="exploreRotateGate" class="explore-rotate-gate hidden" role="dialog" aria-modal="true" aria-labelledby="exploreRotateTitle">
+            <div class="explore-rotate-card">
+              <div class="explore-rotate-anim" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="20" y="10" width="24" height="44" rx="5" />
+                  <circle cx="32" cy="48" r="1.5" fill="currentColor" />
+                  <path d="M12 36a22 22 0 0 1 6-20" stroke="#38e4ff" />
+                  <path d="M18 11v6h-6" stroke="#38e4ff" />
+                  <path d="M52 28a22 22 0 0 1-6 20" stroke="#9b5cff" />
+                  <path d="M46 53v-6h6" stroke="#9b5cff" />
+                </svg>
+              </div>
+              <span class="explore-kicker">LANDSCAPE COCKPIT · V7.7</span>
+              <h2 id="exploreRotateTitle" data-i18n="rotateTitle">Rotate your device</h2>
+              <p id="exploreRotateBody" data-i18n="rotateBody">Turn your phone to landscape mode to enter the high-detail 3D Nova cockpit.</p>
+              <button type="button" class="explore-rotate-btn" data-action="explore-try-rotate" data-i18n="tryRotate">Try auto-rotate</button>
+              <button type="button" class="explore-rotate-back" data-action="explore-exit-home" data-i18n="back">Back</button>
+            </div>
+          </div>
+
+          <div id="exploreTopBar" class="explore-top-bar">
+            <div class="explore-top-left">
+              <button type="button" id="exploreBackTopBtn" class="explore-circle-btn" data-action="explore-back-top" aria-label="Back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+              </button>
+              <div class="explore-brand-pill">
+                <svg class="explore-brand-planet" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="18" cy="18" r="8" stroke="#c8dcff" />
+                  <ellipse cx="18" cy="18" rx="15" ry="5.2" transform="rotate(-24 18 18)" stroke="#38e4ff" />
+                </svg>
+                <h1 data-i18n="exploreInNova">Explore In Nova</h1>
+              </div>
+            </div>
+            <div class="explore-top-right">
+              <button type="button" id="exploreTourBtn" class="explore-chip-btn" data-action="explore-toggle-tour" aria-label="Toggle cinematic auto-tour" title="Cinematic Auto-Tour">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+                <span data-i18n="tourBtn">Tour</span>
+              </button>
+              <button type="button" id="explorePilotBtn" class="explore-chip-btn" data-action="explore-toggle-pilot" aria-label="Toggle pilot free-drift" title="Pilot Free-Drift (WASD / D-pad)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 21l8-4 8 4L12 2z"/></svg>
+                <span data-i18n="pilotBtn">Pilot</span>
+              </button>
+              <button type="button" id="explorePhotoBtn" class="explore-circle-btn explore-photo-btn" data-action="explore-photo-mode" aria-label="Photo mode" title="Clean Photo Mode">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </button>
+              <button type="button" id="exploreQualityBtn" class="explore-quality-btn" data-action="explore-cycle-quality" data-quality="ultra" aria-label="Graphics quality" title="Cycle graphics quality">
+                <i class="q-dot"></i>
+                <span id="exploreQualityLabel" data-i18n="qualityUltra">Ultra</span>
+              </button>
+              <div class="explore-audio-cluster">
+                <button type="button" id="exploreAudioBtn" class="explore-circle-btn explore-audio-btn" data-action="explore-toggle-audio" aria-label="Space music player" title="Space music player">
+                  <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6"/><path d="M17 9l6 6"/></svg>
+                  <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </button>
+              </div>
+              <span id="exploreLiveBadge" class="explore-live-badge"><i class="live-dot"></i><span data-i18n="live">Live</span></span>
+              <button type="button" id="explore360Btn" class="explore-circle-btn explore-360-btn" data-action="explore-toggle-360" aria-label="Toggle wide 360 degree view" title="360° Wide View">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M4.5 11.5a8 8 0 0 1 15 0" />
+                  <path d="M17.5 10.5l2 1.2 1-2.2" />
+                  <path d="M7 18.2a9 9 0 0 0 10 0" />
+                </svg>
+                <span>360°</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="exploreMusicDrawer" class="explore-music-drawer hidden" role="dialog" aria-label="Space music player">
+            <div class="explore-music-inner">
+              <div class="music-head">
+                <div class="music-head-copy">
+                  <span class="eyebrow" data-i18n="musicTitle">COSMIC SCORE</span>
+                  <strong id="exploreMusicTrackTitle">Event Horizon Organ</strong>
+                  <small id="exploreMusicTrackSub">Solemn D-minor cathedral organ</small>
+                </div>
+                <div class="music-head-actions">
+                  <button type="button" id="exploreMusicPowerBtn" class="music-power-btn" data-action="explore-music-power" aria-label="Play or mute music">ON</button>
+                  <button type="button" class="coin-tip-close" data-action="explore-close-music" aria-label="Close">×</button>
+                </div>
+              </div>
+              <div class="music-track-list" role="radiogroup" aria-label="Music tracks">
+                <button type="button" class="music-track-btn is-selected" data-action="explore-select-track" data-track="0">
+                  <span class="track-idx">01</span>
+                  <span class="track-name" data-i18n="track0">Event Horizon Organ</span>
+                  <i class="track-eq" aria-hidden="true"><b></b><b></b><b></b></i>
+                </button>
+                <button type="button" class="music-track-btn" data-action="explore-select-track" data-track="1">
+                  <span class="track-idx">02</span>
+                  <span class="track-name" data-i18n="track1">Orbital Piano</span>
+                  <i class="track-eq" aria-hidden="true"><b></b><b></b><b></b></i>
+                </button>
+                <button type="button" class="music-track-btn" data-action="explore-select-track" data-track="2">
+                  <span class="track-idx">03</span>
+                  <span class="track-name" data-i18n="track2">Time Dilation</span>
+                  <i class="track-eq" aria-hidden="true"><b></b><b></b><b></b></i>
+                </button>
+              </div>
+              <div class="music-controls-row">
+                <label class="music-vol-label" for="exploreVolumeSlider">
+                  <span data-i18n="volumeLabel">Volume</span>
+                  <strong id="exploreVolumeValue">65%</strong>
+                </label>
+                <input id="exploreVolumeSlider" class="music-volume-slider" type="range" min="0" max="100" step="1" value="65" />
+              </div>
+              <button type="button" id="exploreReactiveBtn" class="music-reactive-btn is-active" data-action="explore-toggle-reactive">
+                <i class="q-dot"></i>
+                <span data-i18n="reactiveGlow">Music-reactive ring pulse</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="explorePhotoExitBar" class="explore-photo-exit-bar hidden" role="toolbar" aria-label="Photo mode controls">
+            <button type="button" class="photo-bar-btn is-primary" data-action="explore-save-photo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="saveSnap">Save PNG</span>
+            </button>
+            <button type="button" class="photo-bar-btn" data-action="explore-photo-mode" data-i18n="exitPhoto">Exit Photo</button>
+          </div>
+
+          <div id="exploreCoinTooltip" class="explore-coin-tooltip hidden" role="dialog" aria-label="Coin info">
+            <div class="explore-coin-tooltip-inner">
+              <div class="coin-tip-head">
+                <span id="exploreCoinTipSym" class="coin-tip-sym">BTC / USD</span>
+                <button type="button" class="coin-tip-close" data-action="explore-close-cointip" aria-label="Close">×</button>
+              </div>
+              <div class="coin-tip-price-row">
+                <strong id="exploreCoinTipPrice">$0.00</strong>
+                <span id="exploreCoinTipChange" class="chart-delta-pill">—</span>
+              </div>
+              <button type="button" id="exploreCoinTipCta" class="coin-tip-cta" data-action="explore-cointip-open"><span data-i18n="openChart">Open Chart</span> ›</button>
+            </div>
+          </div>
+
+          <div id="exploreInfoTooltip" class="explore-coin-tooltip explore-info-tooltip hidden" role="dialog" aria-label="Cosmic landmark info">
+            <div class="explore-coin-tooltip-inner">
+              <div class="coin-tip-head">
+                <span id="exploreInfoTipKicker" class="info-tip-kicker">ISS MODULE</span>
+                <button type="button" class="coin-tip-close" data-action="explore-close-infotip" aria-label="Close">×</button>
+              </div>
+              <div id="exploreInfoTipTitle" class="info-tip-title">Landmark</div>
+              <div id="exploreInfoTipSub" class="info-tip-sub"></div>
+              <div id="exploreInfoTipStats" class="info-tip-stats"></div>
+            </div>
+          </div>
+
+          <div id="exploreDioramaHud" class="explore-diorama-hud">
+            <div class="diorama-card diorama-card-planet" data-card-anchor="planet" data-action="explore-focus" data-target="planet" role="button" tabindex="0">
+              <div class="diorama-card-inner">
+                <div class="diorama-card-head">
+                  <span class="diorama-icon icon-cyan">
+                    <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                      <circle cx="18" cy="18" r="8" />
+                      <ellipse cx="18" cy="18" rx="15" ry="5" transform="rotate(-24 18 18)" />
+                    </svg>
+                  </span>
+                  <div class="diorama-copy">
+                    <strong data-i18n="planetCardTitle">Nova Planet</strong>
+                    <small data-i18n="planetCardSub">Top Players · Stats · Achievements</small>
+                  </div>
+                </div>
+                <button type="button" class="diorama-enter-btn" data-action="explore-focus" data-target="planet"><span data-i18n="enter">Enter</span> <span class="btn-chev">›</span></button>
+              </div>
+            </div>
+
+            <div class="diorama-card diorama-card-universe" data-card-anchor="universe" data-action="explore-focus" data-target="universe" role="button" tabindex="0">
+              <div class="diorama-card-inner">
+                <div class="diorama-card-head">
+                  <span class="diorama-icon icon-violet">
+                    <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 27h24" />
+                      <path d="M10 27v-5M16 27v-9M22 27v-12M28 27v-16" />
+                      <path d="M7 18l7-5 5 3 9-9" stroke="#38e4ff" />
+                      <path d="M23 7h5v5" stroke="#38e4ff" />
+                    </svg>
+                  </span>
+                  <div class="diorama-copy">
+                    <strong data-i18n="universeCardTitle">Nova Universe</strong>
+                    <small data-i18n="universeCardSub">Nova Price · Charts · Analysis</small>
+                  </div>
+                </div>
+                <button type="button" class="diorama-enter-btn" data-action="explore-focus" data-target="universe"><span data-i18n="enter">Enter</span> <span class="btn-chev">›</span></button>
+              </div>
+            </div>
+
+            <div class="diorama-card diorama-card-market" data-card-anchor="market" data-action="explore-focus" data-target="market" role="button" tabindex="0">
+              <div class="diorama-card-inner">
+                <div class="diorama-card-head">
+                  <span class="diorama-icon icon-gold">
+                    <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="14" cy="27" r="2.2" fill="currentColor" />
+                      <circle cx="25" cy="27" r="2.2" fill="currentColor" />
+                      <path d="M5 8h4l3.2 13h14.6l2.6-9H10.5" />
+                    </svg>
+                  </span>
+                  <div class="diorama-copy">
+                    <strong data-i18n="marketCardTitle">Market</strong>
+                    <small data-i18n="marketCardSub">Live Crypto Market · Binance</small>
+                  </div>
+                </div>
+                <button type="button" class="diorama-enter-btn" data-action="explore-focus" data-target="market"><span data-i18n="enter">Enter</span> <span class="btn-chev">›</span></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="exploreSwipeHint" class="explore-swipe-hint" aria-hidden="true">
+            <svg class="swipe-arcs-svg" viewBox="0 0 130 56" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M40 30c-16 0-28 5-32 12" stroke="#38e4ff" stroke-width="2" />
+              <path d="M8 33l-1 10 10-2" stroke="#38e4ff" stroke-width="2" />
+              <path d="M90 30c16 0 28 5 32 12" stroke="#38e4ff" stroke-width="2" />
+              <path d="M122 33l1 10-10-2" stroke="#38e4ff" stroke-width="2" />
+              <g class="swipe-hand">
+                <circle cx="63" cy="14" r="7" stroke="#9b5cff" stroke-width="1.6" opacity="0.7" />
+                <path d="M63 14v18m0-11a2.5 2.5 0 0 1 5 0v7m0-5a2.5 2.5 0 0 1 5 0v6m0-4a2.5 2.5 0 0 1 5 0v9c0 6-4.5 10-10.5 10h-2.5c-4.5 0-8-3-10-7.5l-2.8-6a2.5 2.5 0 0 1 4.4-2.3l2.4 3.8V14a2.5 2.5 0 0 1 5 0z" fill="rgba(220,235,255,0.16)" stroke="#eef4ff" stroke-width="1.9" />
+              </g>
+            </svg>
+            <span data-i18n="swipeToExplore">Swipe to explore</span>
+          </div>
+
+          <div id="exploreWelcomeStrip" class="explore-welcome-strip">
+            <span class="welcome-star" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M16 3l3 9.5L28.5 16 19 19.5 16 29l-3-9.5L3.5 16 13 12.5 16 3z" stroke="#85e8ff" stroke-width="1.8" fill="rgba(155,92,255,0.28)" />
+                <circle cx="16" cy="16" r="2.3" fill="#ffffff" />
+              </svg>
+            </span>
+            <div class="welcome-copy">
+              <strong data-i18n="welcomeUniverse">Welcome to Nova Universe</strong>
+              <small data-i18n="discoverTradeEarn">Discover. Trade. Earn.</small>
+            </div>
+          </div>
+
+          <div id="exploreDpad" class="explore-dpad" aria-label="Camera pan controls">
+            <button type="button" class="dpad-btn dpad-up" data-action="explore-nudge" data-dx="0" data-dy="1" aria-label="Look up">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
+            </button>
+            <button type="button" class="dpad-btn dpad-left" data-action="explore-nudge" data-dx="-1" data-dy="0" aria-label="Look left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <span class="dpad-core" aria-hidden="true"></span>
+            <button type="button" class="dpad-btn dpad-right" data-action="explore-nudge" data-dx="1" data-dy="0" aria-label="Look right">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+            <button type="button" class="dpad-btn dpad-down" data-action="explore-nudge" data-dx="0" data-dy="-1" aria-label="Look down">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+          </div>
+
+          <div id="exploreSubView" class="explore-subview hidden">
+            <div class="explore-subview-bar">
+              <button type="button" class="outline-button small-button spatial-bar-btn" data-action="explore-back-space">← <span data-i18n="returnToSpace">Space</span></button>
+              <span id="exploreSubViewBadge" class="explore-sub-badge">✦</span>
+              <div class="spatial-bar-tools">
+                <button type="button" class="spatial-tool-btn" data-action="explore-reset-cam" aria-label="Reset camera" title="Reset 3D camera">⟲</button>
+                <button type="button" class="spatial-tool-btn" data-action="explore-reset-layout" aria-label="Reset card positions" title="Reset cards">⊞</button>
+                <button id="exploreHudToggleBtn" type="button" class="spatial-tool-btn" data-action="explore-toggle-hud" aria-label="Toggle HUD" title="Hide / Show HUD">👁</button>
+              </div>
+            </div>
+
+            <div id="exploreSpatialDeck" class="explore-spatial-deck">
+              <div id="explorePlanetView" class="explore-sub-panel hidden">
+                <article class="spatial-card" data-spatial-card="planet-kpi" style="--stagger:0">
+                  <div class="spatial-card-head spatial-drag-handle">
+                    <div class="spatial-head-left"><span class="spatial-grip">⋮⋮</span><span class="eyebrow">ORBITAL STATION · TELEMETRY</span></div>
+                    <div class="spatial-head-actions">
+                      <button type="button" class="spatial-mini-btn" data-action="explore-refresh-planet" aria-label="Refresh">↻</button>
+                      <button type="button" class="spatial-mini-btn" data-action="spatial-collapse" aria-label="Collapse">–</button>
+                      <button type="button" class="spatial-mini-btn" data-action="spatial-minimize" aria-label="Minimize" title="Minimize to corner">↘</button>
+                    </div>
+                  </div>
+                  <div class="spatial-card-body">
+                    <h2 class="spatial-card-title" data-i18n="planetTitle">Nova Planet · Live Economy</h2>
+                    <div id="explorePlanetMetrics" class="explore-kpi-grid"></div>
+                  </div>
+                  <div class="spatial-resize-handle" title="Resize panel"></div>
+                </article>
+
+                <article class="spatial-card" data-spatial-card="planet-supply" style="--stagger:1">
+                  <div class="spatial-card-head spatial-drag-handle">
+                    <div class="spatial-head-left"><span class="spatial-grip">⋮⋮</span><span class="eyebrow">SUPPLY TELEMETRY</span></div>
+                    <div class="spatial-head-actions">
+                      <small id="exploreSupplyRatio" class="spatial-ratio-tag">—</small>
+                      <button type="button" class="spatial-mini-btn" data-action="spatial-collapse" aria-label="Collapse">–</button>
+                      <button type="button" class="spatial-mini-btn" data-action="spatial-minimize" aria-label="Minimize" title="Minimize to corner">↘</button>
+                    </div>
+                  </div>
+                  <div class="spatial-card-body">
+                    <div id="exploreSupplyChart" class="explore-supply-chart"></div>
+                  </div>
+                  <div class="spatial-resize-handle" title="Resize panel"></div>
+                </article>
+
+                <article class="spatial-card" data-spatial-card="planet-leaders" style="--stagger:2">
+                  <div class="spatial-card-head spatial-drag-handle">
+                    <div class="spatial-head-left"><span class="spatial-grip">⋮⋮</span><span class="eyebrow">TOP 10 PIONEERS</span></div>
+                    <div class="spatial-head-actions">
+                      <button type="button" class="spatial-mini-btn" data-action="spatial-collapse" aria-label="Collapse">–</button>
+                      <button type="button" class="spatial-mini-btn" data-action="spatial-minimize" aria-label="Minimize" title="Minimize to corner">↘</button>
+                    </div>
+                  </div>
+                  <div class="spatial-card-body">
+                    <div class="segmented-tabs explore-planet-tabs">
+                      <button type="button" class="active" data-action="explore-planet-tab" data-kind="wealth" data-i18n="topWealth">Top wealth</button>
+                      <button type="button" data-action="explore-planet-tab" data-kind="transfers" data-i18n="dailyVolume">Daily volume</button>
+                      <button type="button" data-action="explore-planet-tab" data-kind="cards" data-i18n="mostCards">Most cards</button>
+                    </div>
+                    <div id="explorePlanetLeaders" class="explore-leader-bars"></div>
+                  </div>
+                  <div class="spatial-resize-handle" title="Resize panel"></div>
+                </article>
+              </div>
+
+              <div id="exploreUniverseView" class="explore-sub-panel hidden">
+                <article class="spatial-card" data-spatial-card="universe-hero" style="--stagger:0">
+                  <div class="spatial-card-head spatial-drag-handle">
+                    <div class="spatial-head-left"><span class="spatial-grip">⋮⋮</span><span class="eyebrow">COIN SANCTUARY · NOVA / USD</span></div>
+                    <div class="spatial-head-actions">
+                      <span id="novaUsdChangeBadge" class="chart-delta-pill">—</span>
+                      <button type="button" class="spatial-mini-btn" data-action="spatial-collapse" aria-label="Collapse">–</button>
+                      <button type="button" class="spatial-mini-btn" data-action="spatial-minimize" aria-label="Minimize" title="Minimize to corner">↘</button>
+                    </div>
+                  </div>
+                  <div class="spatial-card-body">
+                    <div class="explore-price-hero">
+                      <strong id="novaUsdCurrent">$0.0000</strong>
+                      <small id="novaUsdBoundsText">Bounds: $0.0000 – $0.0000</small>
+                    </div>
+                    <div id="novaUsdStatsGrid" class="explore-stats-strip"></div>
+                  </div>
+                  <div class="spatial-resize-handle" title="Resize panel"></div>
+                </article>
+
+                <article class="spatial-card" data-spatial-card="universe-chart" style="--stagger:1">
+                  <div class="spatial-card-head spatial-drag-handle">
+                    <div class="spatial-head-left"><span class="spatial-grip">⋮⋮</span><span class="eyebrow">INDEX TRAJECTORY</span></div>
+                    <div class="spatial-head-actions">
+                      <button type="button" class="spatial-mini-btn" data-action="spatial-collapse" aria-label="Collapse">–</button>
+                      <button type="button" class="spatial-mini-btn" data-action="spatial-minimize" aria-label="Minimize" title="Minimize to corner">↘</button>
+                    </div>
+                  </div>
+                  <div class="spatial-card-body">
+                    <div class="explore-chart-controls">
+                      <div class="explore-range-pills" id="novaUsdRanges">
+                        <button type="button" class="active" data-action="nova-usd-range" data-range="1h">1H</button>
+                        <button type="button" data-action="nova-usd-range" data-range="4h">4H</button>
+                        <button type="button" data-action="nova-usd-range" data-range="12h">12H</button>
+                        <button type="button" data-action="nova-usd-range" data-range="1d">1D</button>
+                      </div>
+                      <div class="explore-zoom-pills">
+                        <button type="button" data-action="chart-zoom" data-chart="nova" data-dir="in" aria-label="Zoom in">＋</button>
+                        <button type="button" data-action="chart-zoom" data-chart="nova" data-dir="out" aria-label="Zoom out">－</button>
+                        <button type="button" data-action="chart-zoom" data-chart="nova" data-dir="reset" aria-label="Reset zoom">⟲</button>
+                      </div>
+                    </div>
+                    <div class="explore-chart-stage">
+                      <div id="novaUsdInspect" class="explore-chart-inspect">Touch &amp; drag chart to inspect time &amp; price · Pinch/scroll to zoom</div>
+                      <canvas id="novaUsdChartCanvas" class="explore-exchange-canvas"></canvas>
+                    </div>
+                  </div>
+                  <div class="spatial-resize-handle" title="Resize panel"></div>
+                </article>
+              </div>
+
+              <div id="exploreMarketView" class="explore-sub-panel hidden">
+                <article class="spatial-card" data-spatial-card="market-spot" style="--stagger:0">
+                  <div class="spatial-card-head spatial-drag-handle">
+                    <div class="spatial-head-left"><span class="spatial-grip">⋮⋮</span><span class="eyebrow">EVENT HORIZON · SPOT USD</span></div>
+                    <div class="spatial-head-actions">
+                      <button type="button" class="spatial-mini-btn" data-action="explore-refresh-market" aria-label="Refresh">↻</button>
+                      <button type="button" class="spatial-mini-btn" data-action="spatial-collapse" aria-label="Collapse">–</button>
+                      <button type="button" class="spatial-mini-btn" data-action="spatial-minimize" aria-label="Minimize" title="Minimize to corner">↘</button>
+                    </div>
+                  </div>
+                  <div class="spatial-card-body">
+                    <label class="search-field explore-market-search">
+                      <span>⌕</span>
+                      <input id="exploreMarketSearch" placeholder="Search coin (BTC, ETH, SOL, TON…)" data-i18n-placeholder="searchCoins" />
+                    </label>
+                    <div id="exploreMarketFeatured" class="explore-featured-grid"></div>
+                  </div>
+                  <div class="spatial-resize-handle" title="Resize panel"></div>
+                </article>
+
+                <article class="spatial-card" data-spatial-card="market-list" style="--stagger:1">
+                  <div class="spatial-card-head spatial-drag-handle">
+                    <div class="spatial-head-left"><span class="spatial-grip">⋮⋮</span><span class="eyebrow" data-i18n="allUsdPairs">ALL SPOT USD PAIRS</span></div>
+                    <div class="spatial-head-actions">
+                      <small id="exploreMarketCount" class="spatial-ratio-tag">—</small>
+                      <button type="button" class="spatial-mini-btn" data-action="spatial-collapse" aria-label="Collapse">–</button>
+                      <button type="button" class="spatial-mini-btn" data-action="spatial-minimize" aria-label="Minimize" title="Minimize to corner">↘</button>
+                    </div>
+                  </div>
+                  <div class="spatial-card-body">
+                    <div id="exploreMarketList" class="explore-coin-list"></div>
+                  </div>
+                  <div class="spatial-resize-handle" title="Resize panel"></div>
+                </article>
+              </div>
+
+              <div id="exploreCoinDetailView" class="explore-sub-panel hidden">
+                <article class="spatial-card" data-spatial-card="coin-detail" style="--stagger:0">
+                  <div class="spatial-card-head spatial-drag-handle">
+                    <div class="spatial-head-left">
+                      <span class="spatial-grip">⋮⋮</span>
+                      <button type="button" class="spatial-back-chip" data-action="explore-back-market">← <span data-i18n="allCoins">All coins</span></button>
+                    </div>
+                    <div class="spatial-head-actions">
+                      <span id="coinDetailChange" class="chart-delta-pill">—</span>
+                      <button type="button" class="spatial-mini-btn" data-action="spatial-collapse" aria-label="Collapse">–</button>
+                      <button type="button" class="spatial-mini-btn" data-action="spatial-minimize" aria-label="Minimize" title="Minimize to corner">↘</button>
+                    </div>
+                  </div>
+                  <div class="spatial-card-body">
+                    <div class="explore-price-hero">
+                      <div>
+                        <div class="eyebrow" id="coinDetailTitle">BTC / USD</div>
+                        <strong id="coinDetailPrice">$0.00</strong>
+                      </div>
+                      <small id="coinDetailMeta">High — · Low —</small>
+                    </div>
+                    <div class="explore-chart-controls">
+                      <div class="explore-range-pills" id="coinDetailRanges">
+                        <button type="button" class="active" data-action="coin-kline-range" data-range="1h">1H</button>
+                        <button type="button" data-action="coin-kline-range" data-range="4h">4H</button>
+                        <button type="button" data-action="coin-kline-range" data-range="12h">12H</button>
+                        <button type="button" data-action="coin-kline-range" data-range="1d">1D</button>
+                      </div>
+                      <div class="explore-zoom-pills">
+                        <button type="button" data-action="chart-zoom" data-chart="coin" data-dir="in" aria-label="Zoom in">＋</button>
+                        <button type="button" data-action="chart-zoom" data-chart="coin" data-dir="out" aria-label="Zoom out">－</button>
+                        <button type="button" data-action="chart-zoom" data-chart="coin" data-dir="reset" aria-label="Reset zoom">⟲</button>
+                      </div>
+                    </div>
+                    <div class="explore-chart-stage">
+                      <div id="coinDetailInspect" class="explore-chart-inspect">Touch &amp; drag chart to inspect time &amp; price · Pinch/scroll to zoom</div>
+                      <canvas id="coinKlineChartCanvas" class="explore-exchange-canvas"></canvas>
+                    </div>
+                  </div>
+                  <div class="spatial-resize-handle" title="Resize panel"></div>
+                </article>
+              </div>
+            </div>
+
+            <div id="exploreMinimizedDock" class="explore-minimized-dock" aria-label="Minimized panels"></div>
+          </div>
+
+          <div id="exploreGestureHint" class="explore-gesture-hint" data-i18n="exploreDragHint">Drag 360° to look around · Tap a celestial body to enter</div>
+
+          <div id="exploreLoader" class="explore-loader hidden">
+            <div class="explore-loader-card">
+              <div class="explore-loader-orb">✦</div>
+              <h2 data-i18n="exploreInNova">Explore In Nova</h2>
+              <p id="exploreLoaderStatus" class="muted-note">Preparing 360° cosmic shaders…</p>
+              <div class="explore-progress-block">
+                <div class="explore-progress-label">
+                  <span data-i18n="downloadingAssets">Downloading 3D cockpit pack</span>
+                  <span class="explore-progress-right"><em id="exploreDownloadBytes">0 / 22 MB</em> <strong id="exploreDownloadPct">0%</strong></span>
+                </div>
+                <div class="explore-progress-track"><div id="exploreDownloadBar" class="explore-progress-fill" style="width:0%"></div></div>
+              </div>
+              <div class="explore-progress-block">
+                <div class="explore-progress-label"><span data-i18n="compilingShaders">Compiling WebGL shaders</span><strong id="exploreCompilePct">0%</strong></div>
+                <div class="explore-progress-track"><div id="exploreCompileBar" class="explore-progress-fill compile" style="width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="active" data-action="home" data-nav-tab="home">
+        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg></span>
+        <small data-i18n="home">Home</small>
+      </button>
+      <button data-page="wallet" data-nav-tab="wallet">
+        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6.5A2.5 2.5 0 0 1 4 16.5z"/><path d="M20 10.5h-4.5a2 2 0 0 0 0 4H20"/><circle cx="15.8" cy="12.5" r=".7" fill="currentColor"/></svg></span>
+        <small data-i18n="wallet">Wallet</small>
+      </button>
+      <button data-page="games" data-nav-tab="games">
+        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r=".8" fill="currentColor"/><circle cx="17.5" cy="13.5" r=".8" fill="currentColor"/></svg></span>
+        <small data-i18n="games">Games</small>
+      </button>
+      <button data-page="marketplace" data-nav-tab="marketplace">
+        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span>
+        <small data-i18n="marketplace">Marketplace</small>
+      </button>
+      <button data-page="auction" data-nav-tab="auction">
+        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6l5 5-3 3-5-5 3-3z"/><path d="M10.5 11.5L5 17l2 2 5.5-5.5"/><path d="M4 20h10"/></svg></span>
+        <small data-i18n="auctionShort">Auction</small>
+      </button>
+      <button data-page="leaderboard" data-nav-tab="leaderboard">
+        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg></span>
+        <small data-i18n="leaderboardShort">Leaderboard</small>
+      </button>
+      <button data-page="explore" data-nav-tab="explore">
+        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.2" transform="rotate(-24 12 12)"/></svg></span>
+        <small data-i18n="exploreTab">Explore</small>
+      </button>
+    </nav>
+  </div>
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root"></div>
+  <script src="/static/nova.js?v=20261218-7.7.0"></script>
+</body>
+</html>

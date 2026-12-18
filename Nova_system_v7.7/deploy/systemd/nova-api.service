@@ -1,0 +1,22 @@
+[Unit]
+Description=Nova Mini App API and maintenance worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nova
+Group=nova
+WorkingDirectory=/opt/nova/Nova_System
+ExecStart=/opt/nova/Nova_System/.venv/bin/uvicorn nova.api.main:app --host 127.0.0.1 --port 8088 --workers 1
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/opt/grok_shared_media
+
+[Install]
+WantedBy=multi-user.target
